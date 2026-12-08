@@ -58,6 +58,14 @@ async function boot() {
     fetch("data/vault.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)]);
   JOBS = jobsRes || {jobs: [], sources: {}, generated_at: null};
   VAULT = vaultRes;
+  // Private link: #k=<passphrase> unlocks without typing. The part after # never
+  // leaves the browser, so the key isn't sent to GitHub. It is saved on this device
+  // and removed from the address bar.
+  const km = location.hash.match(/^#k=([^&]+)/);
+  if (km) {
+    localStorage.setItem(LS_PASS, decodeURIComponent(km[1]));
+    history.replaceState(null, "", location.pathname + location.search + "#matches");
+  }
   const pass = localStorage.getItem(LS_PASS) || sessionStorage.getItem(LS_PASS);
   if (pass && VAULT) { try { return unlocked(await decryptVault(VAULT, pass)); } catch { localStorage.removeItem(LS_PASS); } }
   showLock();

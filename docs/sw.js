@@ -1,5 +1,5 @@
 // Network-first: always try fresh listings; fall back to the last copy when offline.
-const CACHE = "job-radar-v1";
+const CACHE = "job-radar-v2";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
